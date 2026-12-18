@@ -86,8 +86,8 @@ jobs:
           - "8.5"
           - "8.6"
         psalm-version:
-          - "7.12.0" # The oldest one the psalm/phar conflict in composer.json allows
-          - "^7.12"
+          - "7.41.0" # The first one that requires psalm/psalm-plugin-api, the conflict in composer.json excludes the older ones
+          - "^7.41"
     steps:
     - uses: actions/checkout@v7
       with:
@@ -104,4 +104,6 @@ jobs:
     - name: Run acceptance tests
       run: composer acceptance-phar
     - name: Psalm version
-      run: tests/_phar/vendor/bin/psalm.phar --version
+      # From the repository root, psalm.phar shows the version of vimeo/psalm installed there
+      working-directory: tests/_phar
+      run: vendor/bin/psalm.phar --version

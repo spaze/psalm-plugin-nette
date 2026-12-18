@@ -41,7 +41,9 @@ Psalm 7 finds unused code by reachability: a class, method or property is used o
 
 ## Versions
 
-`psalm/psalm-plugin-api` in `composer.json` is the version of Psalm's plugin API, Psalm's README for it says plugins must require it, and `vimeo/psalm` requires the exact version it has. `psalm/phar` requires nothing, so the `conflict` with it states the same oldest Psalm version again. The oldest version is also in the test matrix in `.github/workflows/php.yml`, and in `tests/_phar/composer.json`. Change them together.
+`psalm/psalm-plugin-api` in `composer.json` is the version of Psalm's plugin API, Psalm's README for it says plugins must require it, and `vimeo/psalm` requires the exact version it has. `psalm/phar` requires it since 7.41.0, the older phars require nothing, so Composer would install the plugin next to any of them, and the `conflict` with `psalm/phar` excludes them. The conflict can go when the plugin requires a plugin API version that conflicts with those phars itself, psalm/psalm-plugin-api#30.
+
+The oldest `vimeo/psalm` the plugin API version allows is also in `require-dev`, in `README.md` and in the test matrix in `.github/workflows/php.yml`. The oldest `psalm/phar` is the newer of 7.41.0 and the first phar with that plugin API version, it's in `README.md`, in the test matrix and in `tests/_phar/composer.json`. Change them together with the plugin API version.
 
 ## Tests
 

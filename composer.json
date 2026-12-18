@@ -39,7 +39,7 @@
 		"weirdan/codeception-psalm-module": "^0.14.2"
 	},
 	"conflict": {
-		"psalm/phar": "<7.12"
+		"psalm/phar": "<7.41"
 	},
 	"config": {
 		"sort-packages": true

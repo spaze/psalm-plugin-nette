@@ -16,7 +16,7 @@ This is a 0.x release. It knows the parts of Nette listed below, and a minor ver
 composer require --dev spaze/psalm-plugin-nette
 ```
 
-It needs PHP 8.3 or newer and Psalm 7.12 or newer, installed either as `vimeo/psalm` or as `psalm/phar`.
+It needs PHP 8.3 or newer and Psalm installed either as `vimeo/psalm` 7.12 or newer, or as `psalm/phar` 7.41 or newer. Older versions of `psalm/phar` don't tell Composer which version of Psalm's plugin API they have.
 
 ## Enabling the plugin
 

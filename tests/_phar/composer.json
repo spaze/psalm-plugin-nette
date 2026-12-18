@@ -12,7 +12,7 @@
 		"nette/http": "^3.3",
 		"nette/security": "^3.2",
 		"nette/tester": "^2.7",
-		"psalm/phar": "^7.12",
+		"psalm/phar": "^7.41",
 		"spaze/psalm-plugin-nette": "@dev"
 	}
 }

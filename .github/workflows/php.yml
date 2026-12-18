@@ -104,4 +104,6 @@ jobs:
     - name: Run acceptance tests
       run: composer acceptance-phar
     - name: Psalm version
-      run: tests/_phar/vendor/bin/psalm.phar --version
+      # From the repository root, psalm.phar shows the version of vimeo/psalm installed there
+      working-directory: tests/_phar
+      run: vendor/bin/psalm.phar --version

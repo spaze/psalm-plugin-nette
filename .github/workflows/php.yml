@@ -57,6 +57,14 @@ jobs:
         psalm-version:
           - "7.12.0" # The oldest one the psalm/psalm-plugin-api requirement in composer.json allows
           - "^7.12"
+        include:
+          # The oldest nette/neon the requirement in composer.json allows, it can't be installed on PHP 8.5 and newer
+          - php-version: "8.3"
+            psalm-version: "7.12.0"
+            neon-version: "3.3.4"
+          - php-version: "8.4"
+            psalm-version: "7.12.0"
+            neon-version: "3.3.4"
     steps:
     - uses: actions/checkout@v7
       with:
@@ -69,7 +77,7 @@ jobs:
     - name: Install dependencies
       run: |
         composer require --dev --no-update "vimeo/psalm:${{ matrix.psalm-version }}"
-        composer update --no-progress --no-interaction
+        composer update --no-progress --no-interaction --with "nette/neon:${{ matrix.neon-version || '*' }}"
     - name: Psalm version
       run: vendor/bin/psalm --version
     - name: Run acceptance tests
@@ -88,6 +96,14 @@ jobs:
         psalm-version:
           - "7.41.0" # The first one that requires psalm/psalm-plugin-api, the conflict in composer.json excludes the older ones
           - "^7.41"
+        include:
+          # The oldest nette/neon the requirement in composer.json allows, it can't be installed on PHP 8.5 and newer
+          - php-version: "8.3"
+            psalm-version: "7.41.0"
+            neon-version: "3.3.4"
+          - php-version: "8.4"
+            psalm-version: "7.41.0"
+            neon-version: "3.3.4"
     steps:
     - uses: actions/checkout@v7
       with:
@@ -100,7 +116,7 @@ jobs:
     - name: Install dependencies
       run: |
         composer update --no-progress --no-interaction
-        composer --working-dir=tests/_phar require --no-update "psalm/phar:${{ matrix.psalm-version }}"
+        composer --working-dir=tests/_phar require --no-update "psalm/phar:${{ matrix.psalm-version }}" "nette/neon:${{ matrix.neon-version || '*' }}"
     - name: Run acceptance tests
       run: composer acceptance-phar
     - name: Psalm version

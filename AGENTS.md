@@ -45,6 +45,8 @@ Psalm 7 finds unused code by reachability: a class, method or property is used o
 
 The oldest `vimeo/psalm` the plugin API version allows is also in `require-dev`, in `README.md` and in the test matrix in `.github/workflows/php.yml`. The oldest `psalm/phar` is the newer of 7.41.0 and the first phar with that plugin API version, it's in `README.md`, in the test matrix and in `tests/_phar/composer.json`. Change them together with the plugin API version.
 
+The oldest `nette/neon` in `composer.json` is 3.3.4. 3.3.0 has no `Neon::decodeFile()`, and the ones between them have implicitly nullable parameters, which PHP 8.4 deprecates and older Psalm versions crash on. It's also in the test matrix, installed together with the oldest Psalm on the PHP versions it allows, change them together. The tests don't run with `--prefer-lowest`, it would install the oldest development tools too, and those don't run on the newest PHP.
+
 ## Tests
 
 The acceptance tests are [Codeception](https://codeception.com) Gherkin features run with [`weirdan/codeception-psalm-module`](https://github.com/weirdan/codeception-psalm-module), like Psalm's own plugin skeleton. Each scenario writes its files to `tests/_run` and runs Psalm there. The steps this repository adds are in `tests/_support/Helper/Acceptance.php`: enabling the plugin the way the Psalm being tested can load it, writing a file to `config/`, and running Psalm without the cache, or twice with it.

@@ -20,6 +20,10 @@ class Acceptance extends Module
 	 * is no autoloader to find, and it loads plugins before the one the config names, so it gets the plugin by the path to its file,
 	 * and the classes the scenarios use from the dependencies installed next to it in tests/_phar.
 	 *
+	 * Psalm 7.47 and newer take the nearest composer.json above tests/_run, the one of this package, for the project's, and enable the plugins
+	 * of the libraries it requires and installs, those of this package's development tools, which psalm.phar can't load. A composer.json
+	 * in tests/_run would stop that, but it would make Psalm require an autoloader there. Older Psalm ignores the loadLibraryPlugins attribute.
+	 *
 	 * @Given I have the Nette plugin enabled
 	 */
 	public function haveTheNettePluginEnabled(): void
@@ -30,7 +34,7 @@ class Acceptance extends Module
 		$this->getPsalmModule()->haveTheFollowingConfig(
 			<<<XML
 			<?xml version="1.0"?>
-			<psalm errorLevel="8" runTaintAnalysis="false" ensureOverrideAttribute="false"{$autoloader}>
+			<psalm errorLevel="8" runTaintAnalysis="false" ensureOverrideAttribute="false" loadLibraryPlugins="false"{$autoloader}>
 				<projectFiles>
 					<directory name="."/>
 				</projectFiles>
